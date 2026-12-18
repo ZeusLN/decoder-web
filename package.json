@@ -1,6 +1,6 @@
 {
   "name": "decoder-web",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Decode Lightning payment strings: BOLT 11 invoices, BOLT 12 offers, invoice requests, invoices and payer proofs, LNURL and lightning addresses.",
   "keywords": [
     "ZEUS",
