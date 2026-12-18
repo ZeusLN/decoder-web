@@ -1,6 +1,6 @@
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { defineConfig } from 'vite';
+import { defineConfig, type PluginOption } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const pkg = JSON.parse(
@@ -30,8 +30,29 @@ function gitSha(): string {
     }
 }
 
+const emitArgusVersion: PluginOption = {
+    name: 'emit-argus-version',
+    apply: 'build',
+    generateBundle() {
+        const rawSha = gitSha().replace(/-dirty$/, '');
+        const manifest: Record<string, string> = {
+            app: pkg.name,
+            repo: `ZeusLN/${pkg.name}`,
+            ref: `v${pkg.version}`
+        };
+        if (/^[0-9a-f]{7,40}$/i.test(rawSha)) {
+            manifest.commit = rawSha;
+        }
+        this.emitFile({
+            type: 'asset',
+            fileName: 'argus-version.json',
+            source: JSON.stringify(manifest) + '\n'
+        });
+    }
+};
+
 export default defineConfig({
-    plugins: [react()],
+    plugins: [react(), emitArgusVersion],
     define: {
         __APP_VERSION__: JSON.stringify(pkg.version),
         __GIT_SHA__: JSON.stringify(gitSha())
