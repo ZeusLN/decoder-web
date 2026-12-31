@@ -29,7 +29,7 @@
     "verify": "yarn run prettier && yarn run lint && yarn run tsc"
   },
   "dependencies": {
-    "@noble/curves": "2.5.1",
+    "@noble/curves": "2.5.2",
     "@noble/hashes": "2.5.1",
     "@scure/base": "2.5.1",
     "qr-scanner": "1.4.2",
@@ -44,9 +44,9 @@
     "@types/qrcode": "1.5.6",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@typescript-eslint/eslint-plugin": "8.76.0",
-    "@typescript-eslint/parser": "8.76.0",
-    "@vitejs/plugin-react": "6.3.1",
+    "@typescript-eslint/eslint-plugin": "8.77.0",
+    "@typescript-eslint/parser": "8.77.0",
+    "@vitejs/plugin-react": "6.4.0",
     "bolt12-utils": "0.1.2",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
@@ -60,7 +60,7 @@
     "prettier": "3.10.3",
     "tslib": "2.9.1",
     "typescript": "6.0.3",
-    "vite": "8.4.4",
+    "vite": "8.4.6",
     "vitest": "5.1.2"
   }
 }
